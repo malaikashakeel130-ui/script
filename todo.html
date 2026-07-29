@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    
+
+    .h3 {
+        font-family: 'Courier New', Courier, monospace;
+    
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+
+        background-color: whitesmoke;
+    }
+
+    .b1 {
+        font-weight: bold;
+        color: red;
+        height: 40px;
+        width : 5%;
+        background-color: white;
+        border-color: red;
+        border-style: double;
+        
+        margin-right: 20px;
+        text-align: center;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+    .div{
+display:flex;
+gap:10px;
+    }
+
+    .img{
+       width: 30px;
+    height: 30px;
+    margin-top:15px
+       
+    }
+
+</style>
+
+<body>
+    <header class="header">
+        <div class="div">
+            <img class="img" src="to-do-list.png" alt="todoimg">
+            <h3 class="h3">My to-do List</h3>
+           
+        </div>
+
+        <button class="b1" id="logout">
+            log out
+        </button>
+
+
+    </header>
+
+    <script src="todo.js"></script>
+</body>
+
+</html>

@@ -20,10 +20,20 @@ let registerBtn = document.getElementById("registerBtn");
 
 registerBtn.onclick = function () {
 
+    let name = document.getElementById("name").value;
     let email = document.getElementById("email").value;
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
     let terms = document.getElementById("terms").checked;
+
+
+    if(name===""){
+        document.getElementById("nameError").style.display = "block";
+        document.getElementById("name").style.border = "1px solid red";
+    } else {
+        document.getElementById("nameError").style.display = "none";
+        document.getElementById("name").style.border = "1px solid #D0D5DD";
+    }
 
     if (email === "") {
         document.getElementById("emailError").style.display = "block";
@@ -56,12 +66,31 @@ registerBtn.onclick = function () {
     }
 
     if (
-        email !== "" &&
-        password !== "" &&
-        confirmPassword === password &&
-        terms === true
-    ) {
-        alert("Registered Successfully!");
-        overlay.style.display = "none";
-    }
+    name !== "" && 
+    email !== "" &&
+    password !== "" &&
+    confirmPassword === password &&
+    terms === true
+) {
+
+    let currentUser = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
+
+    alert("Registered Successfully!");
+
+    window.location.href = "todo.html";
+}
+
+
+    console.log(email)
+    console.log(name)
+    console.log(password)
+    console.log(confirmPassword)
+    console.log(terms)
+
 };
